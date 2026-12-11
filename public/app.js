@@ -6,6 +6,10 @@ const password = field("password");
 const status = field("status");
 const copy = field("copy");
 const regenerate = field("regenerate");
+const history = field("history");
+const historyList = field("history-list");
+const historyStatus = field("history-status");
+const historyRow = field("history-row");
 const settings = form.querySelectorAll(".settings input");
 const settingsKey = "noriai.password-generator.settings";
 
@@ -26,6 +30,7 @@ function restoreSettings() {
 }
 
 function update() {
+  const previous = password.value;
   const digits = field("digits").checked;
   const symbols = field("symbols").checked;
   field("min-digits").disabled = !digits;
@@ -54,6 +59,29 @@ function update() {
       : "비밀번호를 생성할 수 없습니다.";
   }
   copy.disabled = regenerate.disabled = !password.value;
+  if (previous) rememberPassword(previous);
+}
+
+function rememberPassword(value) {
+  const row = historyRow.content.firstElementChild.cloneNode(true);
+  const input = row.querySelector(".history-password");
+  const visibility = row.querySelector(".visibility");
+  input.value = value;
+
+  function setVisible(visible) {
+    input.type = visible ? "text" : "password";
+    visibility.setAttribute("aria-pressed", String(visible));
+  }
+
+  visibility.addEventListener("click", () => setVisible(input.type === "password"));
+  row.querySelector(".history-copy").addEventListener("click", () => {
+    copyPassword(input, historyStatus, () => setVisible(true));
+  });
+
+  historyList.prepend(row);
+  if (historyList.children.length > 10) historyList.lastElementChild.remove();
+  historyStatus.textContent = "";
+  history.hidden = false;
 }
 
 form.addEventListener("input", () => {
@@ -75,20 +103,23 @@ form.addEventListener("submit", (event) => {
   if (!regenerate.disabled) update();
 });
 
-copy.addEventListener("click", async () => {
-  const value = password.value;
+async function copyPassword(input, feedback, reveal) {
+  const value = input.value;
   if (!value) return;
 
   try {
     await navigator.clipboard.writeText(value);
-    if (password.value === value) status.textContent = "클립보드에 복사했습니다.";
+    if (input.isConnected && input.value === value) feedback.textContent = "클립보드에 복사했습니다.";
   } catch {
-    if (password.value !== value) return;
-    password.focus();
-    password.select();
-    status.textContent = "자동 복사가 차단되었습니다. 선택된 비밀번호를 직접 복사하세요.";
+    if (!input.isConnected || input.value !== value) return;
+    reveal?.();
+    input.focus();
+    input.select();
+    feedback.textContent = "자동 복사가 차단되었습니다. 선택된 비밀번호를 직접 복사하세요.";
   }
-});
+}
+
+copy.addEventListener("click", () => copyPassword(password, status));
 
 restoreSettings();
 update();

@@ -23,7 +23,7 @@
           <button id="copy" type="button" disabled>클립보드 복사</button>
           <button id="regenerate" type="submit" disabled>다시 생성</button>
         </div>
-        <p id="status" role="status"></p>
+        <p class="status" id="status" role="status"></p>
         <noscript>비밀번호를 생성하려면 JavaScript가 필요합니다.</noscript>
       </section>
 
@@ -63,7 +63,27 @@
         </label>
       </div>
     </form>
-    <p class="privacy">설정은 이 브라우저에만 저장됩니다. 생성된 비밀번호는 서버로 전송되거나 저장되지 않습니다.</p>
+    <section id="history" aria-labelledby="history-heading" hidden>
+      <h2 id="history-heading">이전 비밀번호</h2>
+      <ul id="history-list" role="list"></ul>
+      <p class="status" id="history-status" role="status"></p>
+    </section>
+    <template id="history-row">
+      <li>
+        <input class="history-password" type="password" readonly autocomplete="off"
+               spellcheck="false" dir="ltr" aria-label="이전 비밀번호">
+        <button class="visibility" type="button" aria-label="비밀번호 표시" aria-pressed="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+            <path class="eye-slash" d="m3 3 18 18"/>
+          </svg>
+        </button>
+        <button class="history-copy" type="button">복사</button>
+      </li>
+    </template>
+    <p class="privacy">설정만 이 브라우저에 저장됩니다. 비밀번호는 서버로 전송되지 않으며 기록은 새로고침하면 사라집니다.</p>
   </main>
 </body>
 </html>

@@ -34,7 +34,7 @@ form {
 input, button, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid #14684f; outline-offset: 3px; }
 
-textarea, input[type="number"], input[type="text"] {
+textarea, input[type="number"], input[type="text"], .history-password {
   border: 1px solid #9eafa7;
   border-radius: .45rem;
   padding: .5rem .65rem;
@@ -64,9 +64,9 @@ button {
 #copy { background: #14684f; color: white; }
 button:disabled, input:disabled { opacity: .55; cursor: default; }
 
-#status { margin: .65rem 0 0; font-size: .875rem; color: #30594b; }
-#status:empty { margin: 0; }
-#status.error { color: #a72926; }
+.status { margin: .65rem 0 0; font-size: .875rem; color: #30594b; }
+.status:empty { margin: 0; }
+.status.error { color: #a72926; }
 
 .settings, .symbols { display: grid; gap: .75rem; }
 .symbols { gap: .35rem; }
@@ -86,5 +86,12 @@ fieldset {
 .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
 .choices label, .ambiguous { cursor: pointer; }
 input[type="checkbox"] { margin: 0 .2rem 0 0; }
+#history { margin-top: 1.5rem; }
+#history h2 { margin: 0 0 .65rem; font-size: 1.15rem; }
+#history-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+#history-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .5rem; }
+.history-password { width: 100%; min-width: 0; font-family: ui-monospace, monospace; }
+.visibility { display: grid; place-items: center; }
+.visibility[aria-pressed="false"] .eye-slash { display: none; }
 small, .privacy { color: #4c6058; font-weight: 400; font-size: .8rem; }
 .privacy { text-align: center; }
