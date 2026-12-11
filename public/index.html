@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>비밀번호 생성기 · Noriai</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="brand">NORIAI / PASS</p>
+      <h1>비밀번호 생성기</h1>
+      <p>원하는 조건을 고르면 이 브라우저에서 바로 생성합니다.</p>
+    </header>
+
+    <form id="generator" autocomplete="off" novalidate>
+      <section class="result" aria-labelledby="result-label">
+        <label id="result-label" for="password">생성된 비밀번호</label>
+        <textarea id="password" rows="2" readonly spellcheck="false" dir="ltr"></textarea>
+        <div class="actions">
+          <button id="copy" type="button" disabled>클립보드 복사</button>
+          <button id="regenerate" type="submit" disabled>다시 생성</button>
+        </div>
+        <p id="status" role="status"></p>
+        <noscript>비밀번호를 생성하려면 JavaScript가 필요합니다.</noscript>
+      </section>
+
+      <div class="settings">
+        <label class="setting-row" for="length">
+          <span>길이 <small>5–128자</small></span>
+          <input id="length" type="number" min="5" max="128" value="14" required>
+        </label>
+
+        <fieldset>
+          <legend>포함할 문자</legend>
+          <div class="choices">
+            <label><input id="upper" type="checkbox" checked> 대문자 <code>A–Z</code></label>
+            <label><input id="lower" type="checkbox" checked> 소문자 <code>a–z</code></label>
+            <label><input id="digits" type="checkbox" checked> 숫자 <code>0–9</code></label>
+            <label><input id="symbols" type="checkbox"> 특수문자</label>
+          </div>
+        </fieldset>
+
+        <div class="symbols">
+          <label for="symbol-set">사용할 특수문자</label>
+          <input id="symbol-set" type="text" value="!@#$%^&amp;*" spellcheck="false"
+                 autocapitalize="off" aria-describedby="symbol-help">
+          <small id="symbol-help">사용할 기호만 공백 없이 입력하세요.</small>
+        </div>
+        <label class="setting-row" for="min-digits">
+          숫자 최소 개수
+          <input id="min-digits" type="number" min="0" max="128" value="2" required>
+        </label>
+        <label class="setting-row" for="min-symbols">
+          특수문자 최소 개수
+          <input id="min-symbols" type="number" min="0" max="128" value="0" required>
+        </label>
+        <label class="ambiguous">
+          <input id="exclude-ambiguous" type="checkbox" checked>
+          모호한 문자 사용 안 함 <small><code>0 O 1 I l |</code></small>
+        </label>
+      </div>
+    </form>
+    <p class="privacy">생성된 비밀번호는 서버로 전송되거나 저장되지 않습니다.</p>
+  </main>
+</body>
+</html>
