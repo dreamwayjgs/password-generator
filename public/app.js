@@ -6,6 +6,24 @@ const password = field("password");
 const status = field("status");
 const copy = field("copy");
 const regenerate = field("regenerate");
+const settings = form.querySelectorAll(".settings input");
+const settingsKey = "noriai.password-generator.settings";
+
+function restoreSettings() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(settingsKey));
+    for (const input of settings) {
+      const value = saved?.[input.id];
+      if (input.type === "checkbox" && typeof value === "boolean") {
+        input.checked = value;
+      } else if (input.type !== "checkbox" && typeof value === "string") {
+        input.value = value;
+      }
+    }
+  } catch {
+    // Storage may be unavailable or contain unreadable settings.
+  }
+}
 
 function update() {
   const digits = field("digits").checked;
@@ -38,7 +56,20 @@ function update() {
   copy.disabled = regenerate.disabled = !password.value;
 }
 
-form.addEventListener("input", update);
+form.addEventListener("input", () => {
+  update();
+  if (!password.value) return;
+
+  try {
+    const saved = {};
+    for (const input of settings) {
+      saved[input.id] = input.type === "checkbox" ? input.checked : input.value;
+    }
+    localStorage.setItem(settingsKey, JSON.stringify(saved));
+  } catch {
+    // Generating a password does not depend on storage.
+  }
+});
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   if (!regenerate.disabled) update();
@@ -59,4 +90,5 @@ copy.addEventListener("click", async () => {
   }
 });
 
+restoreSettings();
 update();
