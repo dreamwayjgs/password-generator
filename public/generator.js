@@ -1,7 +1,7 @@
 const ambiguous = /[0O1Il|]/u;
 const randomWord = new Uint32Array(1);
 
-function randomIndex(size) {
+export function randomIndex(size) {
   const range = 2 ** 32;
   const limit = range - (range % size);
   // Reject the uneven tail so every index is equally likely.

@@ -16,9 +16,18 @@
     </header>
 
     <form id="generator" autocomplete="off" novalidate>
+      <label class="setting-row mode" for="mode">
+        생성 방식
+        <select id="mode">
+          <option value="password">무작위 비밀번호</option>
+          <option value="passphrase">한글 패스프레이즈</option>
+        </select>
+      </label>
       <section class="result" aria-labelledby="result-label">
+        <p id="korean-phrase" hidden></p>
         <label id="result-label" for="password">생성된 비밀번호</label>
         <textarea id="password" rows="2" readonly spellcheck="false" dir="ltr"></textarea>
+        <p id="english-length" hidden></p>
         <div class="actions">
           <button id="copy" type="button" disabled>클립보드 복사</button>
           <button id="regenerate" type="submit" disabled>다시 생성</button>
@@ -27,7 +36,7 @@
         <noscript>비밀번호를 생성하려면 JavaScript가 필요합니다.</noscript>
       </section>
 
-      <div class="settings">
+      <div class="settings" id="password-settings">
         <label class="setting-row" for="length">
           <span>길이 <small>5–128자</small></span>
           <input id="length" type="number" min="5" max="128" value="14" required>
@@ -62,10 +71,37 @@
           모호한 문자 사용 안 함 <small><code>0 O 1 I l |</code></small>
         </label>
       </div>
+      <div class="settings" id="passphrase-settings" hidden>
+        <label class="setting-row" for="word-count">
+          <span>단어 수 <small>3–10개</small></span>
+          <input id="word-count" type="number" min="3" max="10" value="6" required>
+        </label>
+        <label class="setting-row" for="separator">
+          구분기호
+          <select id="separator">
+            <option value="">없음</option>
+            <option value="-">하이픈 (-)</option>
+            <option value="_">밑줄 (_)</option>
+            <option value=".">마침표 (.)</option>
+            <option value=" ">공백</option>
+          </select>
+        </label>
+        <label class="ambiguous">
+          <input id="capitalize-phrase" type="checkbox"> 영타 첫 글자를 대문자로
+        </label>
+        <label class="ambiguous">
+          <input id="phrase-digits" type="checkbox"> 끝에 숫자 포함
+        </label>
+        <label class="setting-row" for="phrase-min-digits">
+          <span>숫자 최소 개수 <small>1–10개</small></span>
+          <input id="phrase-min-digits" type="number" min="1" max="10" value="2" required disabled>
+        </label>
+      </div>
     </form>
     <section id="history" aria-labelledby="history-heading" hidden>
       <h2 id="history-heading">이전 비밀번호</h2>
-      <ul id="history-list" role="list"></ul>
+      <ul id="history-list" class="history-list" role="list"></ul>
+      <ul id="passphrase-history-list" class="history-list" role="list" hidden></ul>
       <p class="status" id="history-status" role="status"></p>
     </section>
     <template id="history-row">
@@ -81,6 +117,7 @@
           </svg>
         </button>
         <button class="history-copy" type="button">복사</button>
+        <span class="history-korean" hidden></span>
       </li>
     </template>
     <p class="privacy">설정만 이 브라우저에 저장됩니다. 비밀번호는 서버로 전송되지 않으며 기록은 새로고침하면 사라집니다.</p>

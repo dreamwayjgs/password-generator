@@ -1,16 +1,24 @@
 import { generatePassword } from "./generator.js";
+import { generatePassphrase } from "./passphrase.js";
 
 const form = document.querySelector("#generator");
 const field = (id) => document.getElementById(id);
+const mode = field("mode");
 const password = field("password");
+const koreanPhrase = field("korean-phrase");
+const englishLength = field("english-length");
 const status = field("status");
 const copy = field("copy");
 const regenerate = field("regenerate");
 const history = field("history");
-const historyList = field("history-list");
 const historyStatus = field("history-status");
 const historyRow = field("history-row");
-const settings = form.querySelectorAll(".settings input");
+const historyLists = {
+  password: field("history-list"),
+  passphrase: field("passphrase-history-list"),
+};
+let activeHistory = historyLists.password;
+const settings = form.querySelectorAll("#mode, .settings input, .settings select");
 const settingsKey = "noriai.password-generator.settings";
 
 function restoreSettings() {
@@ -22,6 +30,7 @@ function restoreSettings() {
         input.checked = value;
       } else if (input.type !== "checkbox" && typeof value === "string") {
         input.value = value;
+        if (input.type === "select-one" && input.selectedIndex < 0) input.selectedIndex = 0;
       }
     }
   } catch {
@@ -29,28 +38,60 @@ function restoreSettings() {
   }
 }
 
-function update() {
-  const previous = password.value;
+function generateRandomPassword() {
   const digits = field("digits").checked;
   const symbols = field("symbols").checked;
   field("min-digits").disabled = !digits;
   field("min-symbols").disabled = !symbols;
   field("symbol-set").disabled = !symbols;
 
+  return generatePassword({
+    length: field("length").valueAsNumber,
+    upper: field("upper").checked,
+    lower: field("lower").checked,
+    digits,
+    symbols,
+    minDigits: field("min-digits").valueAsNumber,
+    minSymbols: field("min-symbols").valueAsNumber,
+    symbolSet: field("symbol-set").value,
+    excludeAmbiguous: field("exclude-ambiguous").checked,
+  });
+}
+
+function update() {
+  if (password.value) rememberPassword(activeHistory, password.value, koreanPhrase.textContent);
+
+  const isPassphrase = mode.value === "passphrase";
+  activeHistory = historyLists[mode.value];
+  historyLists.password.hidden = isPassphrase;
+  historyLists.passphrase.hidden = !isPassphrase;
+  history.hidden = !activeHistory.childElementCount;
+  historyStatus.textContent = "";
+  field("history-heading").textContent = isPassphrase ? "이전 패스프레이즈" : "이전 비밀번호";
+  field("password-settings").hidden = isPassphrase;
+  field("passphrase-settings").hidden = !isPassphrase;
+  field("result-label").textContent = isPassphrase ? "두벌식 영타" : "생성된 비밀번호";
+  copy.textContent = isPassphrase ? "영타 복사" : "클립보드 복사";
+
+  koreanPhrase.textContent = "";
   status.textContent = "";
   status.classList.remove("error");
   try {
-    password.value = generatePassword({
-      length: field("length").valueAsNumber,
-      upper: field("upper").checked,
-      lower: field("lower").checked,
-      digits,
-      symbols,
-      minDigits: field("min-digits").valueAsNumber,
-      minSymbols: field("min-symbols").valueAsNumber,
-      symbolSet: field("symbol-set").value,
-      excludeAmbiguous: field("exclude-ambiguous").checked,
-    });
+    if (isPassphrase) {
+      const digits = field("phrase-digits").checked;
+      field("phrase-min-digits").disabled = !digits;
+      const { english, korean } = generatePassphrase({
+        wordCount: field("word-count").valueAsNumber,
+        separator: field("separator").value,
+        capitalize: field("capitalize-phrase").checked,
+        digits,
+        minDigits: field("phrase-min-digits").valueAsNumber,
+      });
+      password.value = english;
+      koreanPhrase.textContent = korean;
+    } else {
+      password.value = generateRandomPassword();
+    }
   } catch (error) {
     password.value = "";
     status.classList.add("error");
@@ -58,19 +99,24 @@ function update() {
       ? error.message
       : "비밀번호를 생성할 수 없습니다.";
   }
+  koreanPhrase.hidden = !koreanPhrase.textContent;
+  englishLength.hidden = !isPassphrase || !password.value;
+  englishLength.textContent = `영문 길이: ${password.value.length}자`;
   copy.disabled = regenerate.disabled = !password.value;
-  if (previous) rememberPassword(previous);
 }
 
-function rememberPassword(value) {
+function rememberPassword(list, value, korean) {
   const row = historyRow.content.firstElementChild.cloneNode(true);
   const input = row.querySelector(".history-password");
   const visibility = row.querySelector(".visibility");
+  const koreanPreview = row.querySelector(".history-korean");
   input.value = value;
+  koreanPreview.textContent = korean;
 
   function setVisible(visible) {
     input.type = visible ? "text" : "password";
     visibility.setAttribute("aria-pressed", String(visible));
+    koreanPreview.hidden = !visible || !korean;
   }
 
   visibility.addEventListener("click", () => setVisible(input.type === "password"));
@@ -78,10 +124,8 @@ function rememberPassword(value) {
     copyPassword(input, historyStatus, () => setVisible(true));
   });
 
-  historyList.prepend(row);
-  if (historyList.children.length > 10) historyList.lastElementChild.remove();
-  historyStatus.textContent = "";
-  history.hidden = false;
+  list.prepend(row);
+  if (list.childElementCount > 10) list.lastElementChild.remove();
 }
 
 form.addEventListener("input", () => {

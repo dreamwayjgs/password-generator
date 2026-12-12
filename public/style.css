@@ -27,14 +27,14 @@ form {
   overflow: hidden;
 }
 
-.result, .settings { padding: clamp(1rem, 4vw, 1.5rem); }
+.result, .settings, .mode { padding: clamp(1rem, 4vw, 1.5rem); }
 .result { background: #e9f4ee; border-bottom: 1px solid #d4ded8; }
 .result label, .setting-row, legend, .symbols label { font-weight: 650; }
 
-input, button, textarea { font: inherit; color: inherit; }
+input, button, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid #14684f; outline-offset: 3px; }
 
-textarea, input[type="number"], input[type="text"], .history-password {
+textarea, select, input[type="number"], input[type="text"], .history-password {
   border: 1px solid #9eafa7;
   border-radius: .45rem;
   padding: .5rem .65rem;
@@ -49,6 +49,14 @@ textarea, input[type="number"], input[type="text"], .history-password {
   font: 600 clamp(1rem, 4vw, 1.25rem)/1.5 ui-monospace, monospace;
   resize: vertical;
 }
+
+#korean-phrase {
+  margin: 0 0 .85rem;
+  font-size: clamp(1.35rem, 5vw, 1.8rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+#english-length { margin: 0 0 .75rem; color: #4c6058; font-size: .875rem; }
 
 .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 
@@ -68,7 +76,7 @@ button:disabled, input:disabled { opacity: .55; cursor: default; }
 .status:empty { margin: 0; }
 .status.error { color: #a72926; }
 
-.settings, .symbols { display: grid; gap: .75rem; }
+.settings:not([hidden]), .symbols { display: grid; gap: .75rem; }
 .symbols { gap: .35rem; }
 
 .setting-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
@@ -88,9 +96,10 @@ fieldset {
 input[type="checkbox"] { margin: 0 .2rem 0 0; }
 #history { margin-top: 1.5rem; }
 #history h2 { margin: 0 0 .65rem; font-size: 1.15rem; }
-#history-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
-#history-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .5rem; }
+.history-list:not([hidden]) { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.history-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .5rem; }
 .history-password { width: 100%; min-width: 0; font-family: ui-monospace, monospace; }
+.history-korean { grid-column: 1 / -1; overflow-wrap: anywhere; }
 .visibility { display: grid; place-items: center; }
 .visibility[aria-pressed="false"] .eye-slash { display: none; }
 small, .privacy { color: #4c6058; font-weight: 400; font-size: .8rem; }
