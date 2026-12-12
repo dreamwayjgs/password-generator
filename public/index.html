@@ -16,13 +16,19 @@
     </header>
 
     <form id="generator" autocomplete="off" novalidate>
-      <label class="setting-row mode" for="mode">
-        생성 방식
-        <select id="mode">
-          <option value="password">무작위 비밀번호</option>
-          <option value="passphrase">한글 패스프레이즈</option>
-        </select>
-      </label>
+      <fieldset class="mode-tabs">
+        <legend>생성 방식</legend>
+        <div class="mode-options">
+          <label>
+            <input type="radio" name="mode" value="password" checked>
+            <span>무작위</span>
+          </label>
+          <label>
+            <input type="radio" name="mode" value="passphrase">
+            <span>한글 패스프레이즈</span>
+          </label>
+        </div>
+      </fieldset>
       <section class="result" aria-labelledby="result-label">
         <p id="korean-phrase" hidden></p>
         <label id="result-label" for="password">생성된 비밀번호</label>

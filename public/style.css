@@ -27,7 +27,7 @@ form {
   overflow: hidden;
 }
 
-.result, .settings, .mode { padding: clamp(1rem, 4vw, 1.5rem); }
+.result, .settings { padding: clamp(1rem, 4vw, 1.5rem); }
 .result { background: #e9f4ee; border-bottom: 1px solid #d4ded8; }
 .result label, .setting-row, legend, .symbols label { font-weight: 650; }
 
@@ -90,6 +90,27 @@ fieldset {
   border: 1px solid #d4ded8;
   border-radius: .45rem;
 }
+
+.mode-tabs { padding: 0; border: 0; border-bottom: 1px solid #d4ded8; border-radius: 0; }
+.mode-tabs legend, .mode-options input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.mode-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mode-options label { cursor: pointer; }
+.mode-options span {
+  display: block;
+  padding: .85rem .4rem;
+  border-bottom: 3px solid transparent;
+  text-align: center;
+  color: #4c6058;
+  font-weight: 650;
+}
+.mode-options input:checked + span { border-color: #14684f; color: #14684f; background: #e9f4ee; }
+.mode-options input:focus-visible + span { outline: 2px solid #14684f; outline-offset: -5px; }
 
 .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
 .choices label, .ambiguous { cursor: pointer; }

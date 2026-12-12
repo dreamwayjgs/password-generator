@@ -3,7 +3,7 @@ import { generatePassphrase } from "./passphrase.js";
 
 const form = document.querySelector("#generator");
 const field = (id) => document.getElementById(id);
-const mode = field("mode");
+const mode = form.elements.namedItem("mode");
 const password = field("password");
 const koreanPhrase = field("korean-phrase");
 const englishLength = field("english-length");
@@ -18,12 +18,13 @@ const historyLists = {
   passphrase: field("passphrase-history-list"),
 };
 let activeHistory = historyLists.password;
-const settings = form.querySelectorAll("#mode, .settings input, .settings select");
+const settings = form.querySelectorAll(".settings input, .settings select");
 const settingsKey = "noriai.password-generator.settings";
 
 function restoreSettings() {
   try {
     const saved = JSON.parse(localStorage.getItem(settingsKey));
+    if (typeof saved?.mode === "string") mode.value = saved.mode;
     for (const input of settings) {
       const value = saved?.[input.id];
       if (input.type === "checkbox" && typeof value === "boolean") {
@@ -133,7 +134,7 @@ form.addEventListener("input", () => {
   if (!password.value) return;
 
   try {
-    const saved = {};
+    const saved = { mode: mode.value };
     for (const input of settings) {
       saved[input.id] = input.type === "checkbox" ? input.checked : input.value;
     }
