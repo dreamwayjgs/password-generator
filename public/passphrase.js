@@ -1,5 +1,7 @@
-import { lowercaseLetters, randomIndex, validateSymbolSet } from "./generator.js?v=short-phrases";
+import { randomIndex, validateSymbolSet } from "./generator.js?v=short-phrases";
 import { koreanWords } from "./korean-words.js";
+
+const syllables = [...new Set(koreanWords.join(""))];
 
 // Two-set keyboard keys in Unicode Hangul jamo order (initial, vowel, final).
 const initials = "r R s e E f a q Q t T d w W c z x v g".split(" ");
@@ -31,11 +33,11 @@ export function generatePassphrase({ wordCount, separator, capitalize, digits, m
     const characters = [...new Set(symbolSet)];
     suffix += Array.from({ length: symbolCount }, () => characters[randomIndex(characters.length)]).join("");
   }
-  if (addLetter) suffix += lowercaseLetters[randomIndex(lowercaseLetters.length)];
 
   const words = Array.from({ length: wordCount }, () => koreanWords[randomIndex(koreanWords.length)]);
-  const keys = words.map(toTwoSetKeys).join(separator) + suffix;
+  const extraSyllable = addLetter ? syllables[randomIndex(syllables.length)] : "";
+  const keys = words.map(toTwoSetKeys).join(separator) + suffix + toTwoSetKeys(extraSyllable);
   const english = capitalize ? keys[0].toUpperCase() + keys.slice(1) : keys;
-  const korean = words.join(separator || " ") + suffix;
+  const korean = words.join(separator || " ") + suffix + extraSyllable;
   return { english, korean };
 }

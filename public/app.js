@@ -1,5 +1,5 @@
 import { generatePassword } from "./generator.js?v=short-phrases";
-import { generatePassphrase } from "./passphrase.js?v=short-phrases";
+import { generatePassphrase } from "./passphrase.js?v=hangul-suffix";
 
 const form = document.querySelector("#generator");
 const field = (id) => document.getElementById(id);
