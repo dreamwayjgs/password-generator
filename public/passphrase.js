@@ -36,8 +36,8 @@ export function generatePassphrase({ wordCount, separator, capitalize, digits, m
 
   const words = Array.from({ length: wordCount }, () => koreanWords[randomIndex(koreanWords.length)]);
   const extraSyllable = addLetter ? syllables[randomIndex(syllables.length)] : "";
-  const keys = words.map(toTwoSetKeys).join(separator) + suffix + toTwoSetKeys(extraSyllable);
+  const keys = words.map(toTwoSetKeys).join(separator) + toTwoSetKeys(extraSyllable) + suffix;
   const english = capitalize ? keys[0].toUpperCase() + keys.slice(1) : keys;
-  const korean = words.join(separator || " ") + suffix + extraSyllable;
+  const korean = words.join(separator || " ") + extraSyllable + suffix;
   return { english, korean };
 }
