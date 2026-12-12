@@ -80,13 +80,20 @@ function update() {
   try {
     if (isPassphrase) {
       const digits = field("phrase-digits").checked;
+      const symbols = field("phrase-symbols").checked;
       field("phrase-min-digits").disabled = !digits;
+      field("phrase-symbol-set").disabled = !symbols;
+      field("phrase-symbol-count").disabled = !symbols;
       const { english, korean } = generatePassphrase({
         wordCount: field("word-count").valueAsNumber,
         separator: field("separator").value,
         capitalize: field("capitalize-phrase").checked,
         digits,
         minDigits: field("phrase-min-digits").valueAsNumber,
+        symbols,
+        symbolSet: field("phrase-symbol-set").value,
+        symbolCount: field("phrase-symbol-count").valueAsNumber,
+        addLetter: field("phrase-add-letter").checked,
       });
       password.value = english;
       koreanPhrase.textContent = korean;
@@ -102,7 +109,7 @@ function update() {
   }
   koreanPhrase.hidden = !koreanPhrase.textContent;
   englishLength.hidden = !isPassphrase || !password.value;
-  englishLength.textContent = `영문 길이: ${password.value.length}자`;
+  englishLength.textContent = `영문 길이: ${[...password.value].length}자`;
   copy.disabled = regenerate.disabled = !password.value;
 }
 

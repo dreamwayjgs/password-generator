@@ -79,8 +79,8 @@
       </div>
       <div class="settings" id="passphrase-settings" hidden>
         <label class="setting-row" for="word-count">
-          <span>단어 수 <small>3–10개</small></span>
-          <input id="word-count" type="number" min="3" max="10" value="6" required>
+          <span>단어 수 <small>1–10개</small></span>
+          <input id="word-count" type="number" min="1" max="10" value="2" required>
         </label>
         <label class="setting-row" for="separator">
           구분기호
@@ -96,11 +96,27 @@
           <input id="capitalize-phrase" type="checkbox"> 영타 첫 글자를 대문자로
         </label>
         <label class="ambiguous">
-          <input id="phrase-digits" type="checkbox"> 끝에 숫자 포함
+          <input id="phrase-digits" type="checkbox"> 숫자 포함
         </label>
         <label class="setting-row" for="phrase-min-digits">
           <span>숫자 최소 개수 <small>1–10개</small></span>
           <input id="phrase-min-digits" type="number" min="1" max="10" value="2" required disabled>
+        </label>
+        <label class="ambiguous">
+          <input id="phrase-symbols" type="checkbox"> 특수문자 포함
+        </label>
+        <div class="symbols">
+          <label for="phrase-symbol-set">사용할 특수문자</label>
+          <input id="phrase-symbol-set" type="text" value="!@#$%^&amp;*" spellcheck="false"
+                 autocapitalize="off" aria-describedby="phrase-symbol-help" disabled>
+          <small id="phrase-symbol-help">사용할 기호만 공백 없이 입력하세요.</small>
+        </div>
+        <label class="setting-row" for="phrase-symbol-count">
+          <span>특수문자 개수 <small>1–10개</small></span>
+          <input id="phrase-symbol-count" type="number" min="1" max="10" value="1" required disabled>
+        </label>
+        <label class="ambiguous">
+          <input id="phrase-add-letter" type="checkbox"> 맨 끝에 임의의 영문 소문자 1자 추가
         </label>
       </div>
     </form>

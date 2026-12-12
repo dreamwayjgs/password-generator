@@ -1,5 +1,6 @@
 const ambiguous = /[0O1Il|]/u;
 const randomWord = new Uint32Array(1);
+export const lowercaseLetters = "abcdefghijklmnopqrstuvwxyz";
 
 export function randomIndex(size) {
   const range = 2 ** 32;
@@ -11,6 +12,12 @@ export function randomIndex(size) {
   return randomWord[0] % size;
 }
 
+export function validateSymbolSet(symbolSet) {
+  if (!/^[\p{P}\p{S}]+$/u.test(symbolSet)) {
+    throw new RangeError("사용할 특수문자를 공백 없이 입력하세요.");
+  }
+}
+
 export function generatePassword({ length, upper, lower, digits, symbols, minDigits,
   minSymbols, symbolSet, excludeAmbiguous }) {
   if (!Number.isInteger(length) || length < 5 || length > 128) {
@@ -19,12 +26,10 @@ export function generatePassword({ length, upper, lower, digits, symbols, minDig
 
   const groups = [];
   if (upper) groups.push({ characters: "ABCDEFGHIJKLMNOPQRSTUVWXYZ", minimum: 1 });
-  if (lower) groups.push({ characters: "abcdefghijklmnopqrstuvwxyz", minimum: 1 });
+  if (lower) groups.push({ characters: lowercaseLetters, minimum: 1 });
   if (digits) groups.push({ characters: "0123456789", minimum: minDigits });
   if (symbols) {
-    if (!/^[\p{P}\p{S}]+$/u.test(symbolSet)) {
-      throw new RangeError("사용할 특수문자를 공백 없이 입력하세요.");
-    }
+    validateSymbolSet(symbolSet);
     groups.push({ characters: symbolSet, minimum: minSymbols });
   }
   if (!groups.length) {
