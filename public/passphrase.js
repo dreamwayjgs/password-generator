@@ -1,4 +1,4 @@
-import { lowercaseLetters, randomIndex, validateSymbolSet } from "./generator.js";
+import { lowercaseLetters, randomIndex, validateSymbolSet } from "./generator.js?v=short-phrases";
 import { koreanWords } from "./korean-words.js";
 
 // Two-set keyboard keys in Unicode Hangul jamo order (initial, vowel, final).
