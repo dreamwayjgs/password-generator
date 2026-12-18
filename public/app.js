@@ -21,6 +21,19 @@ let activeHistory = historyLists.password;
 const settings = form.querySelectorAll(".settings input, .settings select");
 const settingsKey = "noriai.password-generator.settings";
 
+if (location.protocol === "chrome-extension:") {
+  document.body.classList.add("popup");
+  document.querySelector(".brand a").target = "_blank";
+  const manager = field("password-manager");
+  const isEdge = navigator.userAgent.includes("Edg/");
+  const url = isEdge ? "edge://settings/autofill/passwords" : "chrome://password-manager/passwords";
+  if (isEdge) manager.textContent = "Microsoft 암호 관리자 열기 ↗";
+  manager.hidden = false;
+  manager.addEventListener("click", () => {
+    chrome.tabs.create({ url });
+  });
+}
+
 function restoreSettings() {
   try {
     const saved = JSON.parse(localStorage.getItem(settingsKey));

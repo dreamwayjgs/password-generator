@@ -10,6 +10,12 @@
 
 body { margin: 0; }
 
+body.popup { width: 420px; font-size: 14px; }
+.popup main { margin: .75rem auto; }
+.popup header { margin-bottom: .75rem; }
+.popup h1 { font-size: 1.25rem; }
+#password-manager { width: 100%; color: #14684f; }
+
 main {
   width: min(100% - 2rem, 36rem);
   margin: clamp(2rem, 7vw, 5rem) auto 2rem;
